@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -5,16 +6,27 @@ import 'platform_bridge.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const AndroidFlutterSampleApp());
+  runApp(const NativeFlutterSampleApp());
 }
 
-class AndroidFlutterSampleApp extends StatelessWidget {
-  const AndroidFlutterSampleApp({super.key});
+String get _nativeLanguageLabel {
+  switch (defaultTargetPlatform) {
+    case TargetPlatform.iOS:
+      return 'Swift';
+    case TargetPlatform.android:
+      return 'Kotlin';
+    default:
+      return '原生';
+  }
+}
+
+class NativeFlutterSampleApp extends StatelessWidget {
+  const NativeFlutterSampleApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Android Flutter Sample',
+      title: 'Native Flutter Sample',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
         useMaterial3: true,
@@ -38,6 +50,8 @@ class _BridgeDemoPageState extends State<BridgeDemoPage> {
   bool _tickerRunning = false;
   bool _busy = false;
 
+  String get _nativeLabel => _nativeLanguageLabel;
+
   @override
   void initState() {
     super.initState();
@@ -59,7 +73,7 @@ class _BridgeDemoPageState extends State<BridgeDemoPage> {
         return null;
       }
       setState(() {
-        _nativeEvent = 'Kotlin 推送 tick #$count';
+        _nativeEvent = '$_nativeLabel 推送 tick #$count';
       });
     }
     return null;
@@ -122,17 +136,20 @@ class _BridgeDemoPageState extends State<BridgeDemoPage> {
 
   @override
   Widget build(BuildContext context) {
+    final native = _nativeLabel;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Kotlin ↔ Flutter 範例'),
+        title: Text('$native ↔ Flutter 範例'),
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           const Text(
-            'MethodChannel 名稱：com.example.android_flutter_sample/native',
+            'MethodChannel：com.example.android_flutter_sample/native',
             style: TextStyle(fontWeight: FontWeight.w600),
           ),
+          const SizedBox(height: 8),
+          Text('目前平台：$native（Android Kotlin / iOS Swift 共用同一 Dart API）'),
           const SizedBox(height: 16),
           _InfoCard(title: '平台版本', value: _platformVersion),
           const SizedBox(height: 12),
@@ -142,20 +159,20 @@ class _BridgeDemoPageState extends State<BridgeDemoPage> {
           const SizedBox(height: 24),
           FilledButton(
             onPressed: _busy ? null : _queryPlatformVersion,
-            child: const Text('Flutter 呼叫 Kotlin：getPlatformVersion'),
+            child: Text('Flutter 呼叫 $native：getPlatformVersion'),
           ),
           const SizedBox(height: 12),
           FilledButton.tonal(
             onPressed: _busy ? null : _calculateOnNative,
-            child: const Text('Flutter 呼叫 Kotlin：addNumbers'),
+            child: Text('Flutter 呼叫 $native：addNumbers'),
           ),
           const SizedBox(height: 12),
           FilledButton.tonal(
             onPressed: _busy ? null : _toggleNativeTicker,
             child: Text(
               _tickerRunning
-                  ? '停止 Kotlin 每秒推送 onNativeTick'
-                  : '啟動 Kotlin 每秒推送 onNativeTick',
+                  ? '停止 $native 每秒推送 onNativeTick'
+                  : '啟動 $native 每秒推送 onNativeTick',
             ),
           ),
         ],

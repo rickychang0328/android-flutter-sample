@@ -20,7 +20,7 @@ final class NativeBridge {
 
   func attach() {
     channel.setMethodCallHandler { [weak self] call, result in
-      guard let self else {
+      guard let self = self else {
         return
       }
       switch call.method {
@@ -46,12 +46,12 @@ final class NativeBridge {
   }
 
   private func handleGetPlatformVersion() -> String {
-    "iOS \(UIDevice.current.systemVersion)"
+    return "iOS \(UIDevice.current.systemVersion)"
   }
 
   private func handleAddNumbers(_ call: FlutterMethodCall) -> Int {
-    let a = intArgument(from: call, key: "a")
-    let b = intArgument(from: call, key: "b")
+    let a = Self.intArgument(from: call, key: "a")
+    let b = Self.intArgument(from: call, key: "b")
     return a + b
   }
 
@@ -88,7 +88,7 @@ final class NativeBridge {
     scheduleNextTick()
   }
 
-  private func intArgument(from call: FlutterMethodCall, key: String) -> Int {
+  private static func intArgument(from call: FlutterMethodCall, key: String) -> Int {
     guard let args = call.arguments as? [String: Any],
           let value = args[key]
     else {

@@ -1,5 +1,5 @@
 name: android_flutter_sample
-description: Android Kotlin and Flutter MethodChannel communication sample.
+description: Android Kotlin, iOS Swift, and Flutter MethodChannel communication sample.
 publish_to: 'none'
 version: 1.0.0+1
 
