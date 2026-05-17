@@ -1,0 +1,16 @@
+{
+  "dart.flutterSdkPath": "/Users/ricky.chang/development/flutter",
+  "dart.sdkPath": "/Users/ricky.chang/development/flutter/bin/cache/dart-sdk",
+  "dart.env": {
+    "ANDROID_HOME": "/Users/ricky.chang/Library/Android/sdk",
+    "ANDROID_SDK_ROOT": "/Users/ricky.chang/Library/Android/sdk",
+    "JAVA_HOME": "/Applications/Android Studio.app/Contents/jbr/Contents/Home",
+    "PATH": "/Users/ricky.chang/development/flutter/bin:/Users/ricky.chang/Library/Android/sdk/emulator:/Users/ricky.chang/Library/Android/sdk/platform-tools:/Users/ricky.chang/Library/Android/sdk/cmdline-tools/latest/bin:${env:PATH}"
+  },
+  "terminal.integrated.env.osx": {
+    "ANDROID_HOME": "/Users/ricky.chang/Library/Android/sdk",
+    "ANDROID_SDK_ROOT": "/Users/ricky.chang/Library/Android/sdk",
+    "JAVA_HOME": "/Applications/Android Studio.app/Contents/jbr/Contents/Home",
+    "PATH": "/Users/ricky.chang/development/flutter/bin:/Users/ricky.chang/Library/Android/sdk/emulator:/Users/ricky.chang/Library/Android/sdk/platform-tools:/Users/ricky.chang/Library/Android/sdk/cmdline-tools/latest/bin:${env:PATH}"
+  }
+}
