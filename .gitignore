@@ -1,40 +1,126 @@
-# Miscellaneous
-*.class
-*.log
-*.pyc
-*.swp
-.DS_Store
-.atom/
-.build/
-.buildlog/
-.history
-.svn/
-.swiftpm/
-migrate_working_dir/
+# =============================================================================
+# Android + Flutter sample — root .gitignore
+# Keeps source, pubspec.lock, Gradle wrapper, and platform configs buildable.
+# =============================================================================
 
-# IntelliJ related
+# -----------------------------------------------------------------------------
+# OS / editor junk
+# -----------------------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*.swp
+*~
+.history/
+
+# -----------------------------------------------------------------------------
+# IDE (IntelliJ / Android Studio)
+# -----------------------------------------------------------------------------
 *.iml
 *.ipr
 *.iws
 .idea/
+*.hprof
 
-# Flutter/Dart/Pub related
-**/doc/api/
-**/ios/Flutter/.last_build_id
+# VS Code — often contains machine-local SDK paths (see .vscode/settings.json)
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+
+# -----------------------------------------------------------------------------
+# Secrets & local machine config (never commit)
+# -----------------------------------------------------------------------------
+**/local.properties
+key.properties
+**/*.keystore
+**/*.jks
+.env
+.env.*
+!.env.example
+
+# -----------------------------------------------------------------------------
+# Flutter / Dart / Pub
+# -----------------------------------------------------------------------------
 .dart_tool/
 .flutter-plugins
 .flutter-plugins-dependencies
+.packages
 .pub-cache/
 .pub/
 /build/
+/coverage/
+**/doc/api/
 
-# Symbolication related
+# Generated / ephemeral Flutter iOS glue (also listed in ios/.gitignore)
+**/ios/Flutter/.last_build_id
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/ephemeral/
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/Flutter/app.flx
+**/ios/Flutter/app.zip
+**/ios/Flutter/flutter_assets/
+**/ios/Runner/GeneratedPluginRegistrant.*
+
+# Symbolication / obfuscation outputs
 app.*.symbols
-
-# Obfuscation related
 app.*.map.json
 
-# Android Studio will place build artifacts here
-/android/app/debug
-/android/app/profile
-/android/app/release
+# -----------------------------------------------------------------------------
+# Android / Gradle build outputs & caches
+# (android/.gitignore adds module-specific rules)
+# -----------------------------------------------------------------------------
+**/.gradle/
+**/.cxx/
+**/captures/
+android/.gradle/
+android/build/
+android/app/build/
+android/app/debug/
+android/app/profile/
+android/app/release/
+
+# Packaged apps (local builds)
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# -----------------------------------------------------------------------------
+# iOS / Xcode (see also ios/.gitignore)
+# -----------------------------------------------------------------------------
+**/Pods/
+**/.symlinks/
+**/DerivedData/
+**/xcuserdata/
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.moved-aside
+*.perspectivev3
+**/dgph
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# -----------------------------------------------------------------------------
+# Logs & misc build artifacts
+# -----------------------------------------------------------------------------
+*.class
+*.log
+flutter_run.log
+*.pyc
+.atom/
+.build/
+.buildlog/
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# -----------------------------------------------------------------------------
+# Optional tooling
+# -----------------------------------------------------------------------------
+.fvm/
+.fvmrc
